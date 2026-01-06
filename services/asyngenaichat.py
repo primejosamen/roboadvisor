@@ -1381,22 +1381,7 @@ def main():
             }
         }
     })
-    # indices_summary_v1
-    ensure_es_index(es, "indices_summary_v1", {
-        "settings": { "number_of_shards": 1, "number_of_replicas": 0 },
-        "mappings": {
-            "properties": {
-                "after_hours": { "type": "float" },
-                "close":       { "type": "float" },
-                "date":        { "type": "date"  },
-                "high":        { "type": "float" },
-                "low":         { "type": "float" },
-                "open":        { "type": "float" },
-                "ticker":      { "type": "text", "fields": { "keyword": { "type": "keyword", "ignore_above": 256 } } }
-            }
-        }
-    })
-
+ 
     # 2) Kafka Pre-flight
     admin_conf = ccloud_lib.read_ccloud_config(args.config_file)
     admin_conf = {
