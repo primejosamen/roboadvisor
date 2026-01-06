@@ -137,10 +137,5 @@ if __name__ == "__main__":
                      print("An error occured:", e)
         except KeyboardInterrupt:
             break
-       # except SerializerError as e:
-            # Report malformed record, discard results, continue polling
-        #    print("Message deserialization failed {}".format(e))
-        #   pass
-
-    # Leave group and commit final offsets
+       
     consumer.close()
